@@ -1,4 +1,4 @@
-from operators import OPERATORS
+from operators import OPERATORS, BinaryOperator, UnaryOperator
 
 
 class Tokenizer:
@@ -17,44 +17,69 @@ class Tokenizer:
     def _scan_raw(self, it_equation, in_params: bool = False) -> list:
         raw_tokens = []
         num_str = ""
-        for char in it_equation:
-            if char == ' ' or char == '\t':
+        for token in it_equation:
+            if token == ' ' or token == '\t':
                 if num_str != "":
                     raw_tokens.append(self._get_num(num_str))
                     num_str = ""
                 continue
-            if char not in self.operators and char not in self.valid_symbols:
+            if token not in self.operators and token not in self.valid_symbols:
                 raise ValueError("invalid character in equation")
 
-            if char == '(':
+            if token == '(':
                 if num_str != "":
                     raw_tokens.append(self._get_num(num_str))
                     num_str = ""
                 raw_tokens.append(self._scan_raw(it_equation, True))
-            elif char == ')':
+            elif token == ')':
                 if not in_params:
                     raise ValueError("uneven params")
                 if num_str != "":
                     raw_tokens.append(self._get_num(num_str))
                 return raw_tokens
-            elif '0' <= char <= '9':
-                num_str += char
-            elif char == ".":
+            elif '0' <= token <= '9':
+                num_str += token
+            elif token == ".":
                 if "." in num_str:
                     raise ValueError("number has more than 1 dots")
-                num_str += char
+                num_str += token
 
-            elif char in self.operators:
+            elif token in self.operators:
                 if num_str != "":
                     raw_tokens.append(self._get_num(num_str))
                     num_str = ""
-                raw_tokens.append(char)
+                raw_tokens.append(token)
 
         if in_params:
             raise ValueError("uneven params")
         if num_str != "":
             raw_tokens.append(self._get_num(num_str))
         return raw_tokens
+
+    def _classify_minuses(self, raw_tokens: list) -> list:
+        is_start = True
+        classified_tokens = []
+        for token in raw_tokens:
+            if isinstance(token, list):
+                is_start = False
+                classified_tokens.append(self._classify_minuses(token))
+            elif token == '-':
+                if is_start:
+                    classified_tokens.append('u-')
+                else:
+                    prev = classified_tokens[-1]
+                    if isinstance(prev, str) and prev in self.operators:
+                        op = self.operators[prev]
+                        if isinstance(op, BinaryOperator) or (isinstance(op, UnaryOperator) and op.side == 'left'):
+                            classified_tokens.append('s-')
+                        else:
+                            classified_tokens.append('-')
+                    else:
+                        classified_tokens.append('-')
+            else:
+                classified_tokens.append(token)
+                is_start = False
+        return classified_tokens
 
     # def get_tokens(self) -> list:
     #     tokens = []
