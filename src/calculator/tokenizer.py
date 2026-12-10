@@ -2,10 +2,10 @@ from operators import OPERATORS, BinaryOperator, UnaryOperator
 
 
 class Tokenizer:
-    def __init__(self, equation: str, operatros: dict = OPERATORS):
+    def __init__(self, equation: str, operators: dict = OPERATORS):
         self.equation = equation.strip()
         self.valid_symbols = set("0123456789.() \t")
-        self.operators = operatros
+        self.operators = operators
 
     @staticmethod
     def _get_num(num_str: str) -> float:
@@ -58,74 +58,66 @@ class Tokenizer:
 
     def _classify_minuses(self, raw_tokens: list) -> list:
         is_start = True
-        classified_tokens = []
+        tokens = []
         for token in raw_tokens:
             if isinstance(token, list):
                 is_start = False
-                classified_tokens.append(self._classify_minuses(token))
+                tokens.append(self._classify_minuses(token))
             elif token == '-':
                 if is_start:
-                    classified_tokens.append('u-')
+                    tokens.append('u-')
                 else:
-                    prev = classified_tokens[-1]
+                    prev = tokens[-1]
                     if isinstance(prev, str) and prev in self.operators:
                         op = self.operators[prev]
-                        if isinstance(op, BinaryOperator) or (isinstance(op, UnaryOperator) and op.side == 'left'):
-                            classified_tokens.append('s-')
+                        if isinstance(op, BinaryOperator) or (isinstance(op, UnaryOperator) and op.side == "left"):
+                            tokens.append('s-')
                         else:
-                            classified_tokens.append('-')
+                            tokens.append('-')
                     else:
-                        classified_tokens.append('-')
+                        tokens.append('-')
             else:
-                classified_tokens.append(token)
+                tokens.append(token)
                 is_start = False
-        return classified_tokens
+        return tokens
 
-    # def get_tokens(self) -> list:
-    #     tokens = []
-    #     is_start = True
-    #     num_str = ""
-    #     prev_is_spacing = False
-    #     prev = None
-    #
-    #     for char in self.equation:
-    #         appended = False
-    #         if char == ' ' or char == '\t':
-    #             prev_is_spacing = True
-    #             continue
-    #         if char not in OPERATORS and not char.isdigit() and char != '.':
-    #             raise ValueError("invalid character in equation")
-    #
-    #         if char == '-' and is_start:
-    #             appended = True
-    #             tokens.append('u-')
-    #
-    #         if char == '-' and prev in OPERATORS and not is_start and prev != '!':
-    #             appended = True
-    #             tokens.append('s-')
-    #
-    #         if char in OPERATORS and not appended:
-    #             if is_start:
-    #                 raise ValueError("cant have oper")
-    #             try:
-    #                 tokens.append(float(num_str))
-    #                 num_str = ""
-    #                 if not appended:
-    #                     tokens.append(char)
-    #             except ValueError:
-    #                 if not appended:
-    #                     tokens.append(char)
-    #
-    #         if char.isdigit():
-    #             is_start = False
-    #             num_str += char
-    #         if char == ".":
-    #             is_start = False
-    #             if "." in num_str:
-    #                 raise ValueError("Invalid number format")
-    #             num_str += char
-    #         prev = char
-    #
-    #     if num_str != "":
-    #         tokens.append(float(num_str))
-    #     return tokens
+    def _validate(self, tokens: list) -> None:
+        prev = None
+        expect_operand = True
+
+        if not tokens:
+            raise ValueError("The equation or one of the params are empty")
+        for token in tokens:
+            is_operator = isinstance(token, str) and token in self.operators
+            if expect_operand:
+                if is_operator:
+                    op = self.operators[token]
+                    if isinstance(op, BinaryOperator) or (isinstance(op, UnaryOperator) and op.side == "right"):
+                        raise ValueError("Expected operand, got binary operator or right unary operator instead")
+                    elif token == '~' and (prev == '~' or prev == 's-' or prev == 'u-'):
+                        raise ValueError("Theres a tilde after another tilde or a sign minus or a unary minus")
+
+                else:
+                    expect_operand = False
+                    if isinstance(token, list):
+                        self._validate(token)
+
+            else:
+                if is_operator:
+                    op = self.operators[token]
+                    if isinstance(op, UnaryOperator) and op.side == "left":
+                        raise ValueError("Expected a binary or right unary operator got left unary operator instead")
+                    elif isinstance(op, BinaryOperator):
+                        expect_operand = True
+                else:
+                    raise ValueError("Expected a binary or right unary operator got opernad instead")
+            prev = token
+        if expect_operand:
+            raise ValueError("Expected an operand at the end, got nothing instead")
+
+    def get_tokens(self) -> list:
+        it_equation = iter(self.equation)
+        tokens = self._scan_raw(it_equation)
+        tokens = self._classify_minuses(tokens)
+        self._validate(tokens)
+        return tokens
