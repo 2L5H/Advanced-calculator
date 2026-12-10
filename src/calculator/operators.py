@@ -160,3 +160,20 @@ class UnaryMinus(UnaryOperator):
     @staticmethod
     def calculate(a, apearances):
         return -1 * a
+
+
+OPERATORS = {
+    '+': Add(),
+    '-': Substract(),
+    '*': Multiply(),
+    '/': Divide(),
+    '^': Power(),
+    '%': Modulu(),
+    '$': Max(),
+    '&': Min(),
+    '@': Avarage(),
+    '~': Negate(),
+    '!': Factorial(),
+    's-': SignMinus(),
+    'u-': UnaryMinus()
+}
