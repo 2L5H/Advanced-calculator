@@ -7,7 +7,7 @@ class Operator(ABC):
         self.priority = priority
 
 
-class BinaryOperator(ABC, Operator):
+class BinaryOperator(Operator):
     def __init__(self, symbol, priority):
         super().__init__(symbol, priority)
 
@@ -17,7 +17,7 @@ class BinaryOperator(ABC, Operator):
         pass
 
 
-class UnaryOperator(ABC, Operator):
+class UnaryOperator(Operator):
     def __init__(self, symbol, priority, side):
         super().__init__(symbol, priority)
         self.side = side
@@ -158,7 +158,7 @@ class UnaryMinus(UnaryOperator):
         super().__init__('-', 2.5, "left")
 
     @staticmethod
-    def calculate(a, apearances):
+    def calculate(a):
         return -1 * a
 
 
