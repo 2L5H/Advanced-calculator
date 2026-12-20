@@ -1,4 +1,4 @@
-from operators import OPERATORS, BinaryOperator, UnaryOperator
+from .operators import OPERATORS, BinaryOperator, UnaryOperator
 
 
 class Tokenizer:

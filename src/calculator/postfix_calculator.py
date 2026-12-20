@@ -1,4 +1,4 @@
-from operators import Operator, OPERATORS, UnaryOperator, Power
+from .operators import Operator, OPERATORS, UnaryOperator, Power
 
 
 class PostfixCalculator:
