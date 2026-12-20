@@ -2,7 +2,7 @@ import pytest
 from calculator.postfix_calculator import PostfixCalculator
 from calculator.tokenizer import Tokenizer
 
-# bad syntax on equations checks
+# test bad syntax on equations checks
 @pytest.mark.parametrize("bad_expr", ["4+~~7", "3--~9", "2~+3", "5~"])
 def test_tilde_errors(bad_expr):
     with pytest.raises(ValueError):
@@ -83,3 +83,34 @@ def test_unwhole_factorial(bad_expr):
     with pytest.raises(ValueError):
         tokens = Tokenizer(bad_expr).get_tokens()
         PostfixCalculator(tokens).calculate_result()
+
+# test operators working / basic equations
+def eval_expr(expr: str) -> float:
+    tokens = Tokenizer(expr).get_tokens()
+    return PostfixCalculator(tokens).calculate_result()
+
+@pytest.mark.parametrize("expr, expected", [
+    ("2+3", 5.0),
+    ("7-4", 3.0),
+    ("3*5", 15.0),
+    ("10/4", 2.5),
+    ("3^2", 9.0),
+    ("10%3", 1.0),
+    ("4$9", 9.0),
+    ("4&9", 4.0),
+    ("4@10", 7.0),
+    ("~5", -5.0),
+    ("4!", 24.0),
+    ("-7!", -5040.0),
+    ("2+-3", -1.0)
+])
+def test_operators(expr, expected):
+    assert eval_expr(expr) == pytest.approx(expected)
+
+@pytest.mark.parametrize("expr, expected", [
+    ("2*7 + 5 - 4", 15.0),
+    ("5! / 2 + 0.5", 60.5),
+    ("(4!) @ (2^5)", 28.0)
+])
+def test_simple_expressions(expr, expected):
+    assert eval_expr(expr) == pytest.approx(expected)
