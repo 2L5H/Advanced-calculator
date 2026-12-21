@@ -1,5 +1,5 @@
-from postfix_calculator import PostfixCalculator
-from tokenizer import Tokenizer
+from .postfix_calculator import PostfixCalculator
+from .tokenizer import Tokenizer
 
 
 def evaluate(equation: str) -> float:
