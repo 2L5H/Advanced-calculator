@@ -1,4 +1,4 @@
-from .operators import OPERATORS, Operator, Power, UnaryOperator
+from .operators import OPERATORS, Operator, UnaryOperator
 
 
 class PostfixCalculator:
@@ -21,16 +21,10 @@ class PostfixCalculator:
                     stack.append(op)
                 else:
                     while stack:
-                        if isinstance(op, Power):
-                            if stack[-1].priority > op.priority:
-                                postfix_tokens.append(stack.pop())
-                            else:
-                                break
+                        if stack[-1].priority >= op.priority:
+                            postfix_tokens.append(stack.pop())
                         else:
-                            if stack[-1].priority >= op.priority:
-                                postfix_tokens.append(stack.pop())
-                            else:
-                                break
+                            break
                     stack.append(op)
         while stack:
             postfix_tokens.append(stack.pop())
