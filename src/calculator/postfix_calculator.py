@@ -2,11 +2,14 @@ from .operators import OPERATORS, Operator, UnaryOperator
 
 
 class PostfixCalculator:
+    """Converts infix tokens from tokenizer to postfix notation and calculates the result using a stack."""
+
     def __init__(self, tokens: list, operators: dict = OPERATORS):
         self.tokens = tokens
         self.operators = operators
 
     def _convert_to_postfix(self, tokens: list) -> list:
+        """Convert infix tokens into postfix tokens."""
         stack: list[Operator] = []
         postfix_tokens: list[float | Operator] = []
         for token in tokens:
@@ -31,6 +34,7 @@ class PostfixCalculator:
         return postfix_tokens
 
     def calculate_result(self) -> float:
+        """Evaluate the tokenized expression and return the result."""
         postfix_tokens = self._convert_to_postfix(self.tokens)
         stack: list[float] = []
         for token in postfix_tokens:

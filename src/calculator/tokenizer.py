@@ -4,6 +4,8 @@ from .operators import OPERATORS, BinaryOperator, UnaryOperator
 
 
 class Tokenizer:
+    """Parses a raw math string into a list of tokens while also checking the equations validity."""
+
     def __init__(self, equation: str, operators: dict = OPERATORS):
         self.equation = equation.strip()
         self.valid_symbols = set("0123456789.() \t")
@@ -11,12 +13,14 @@ class Tokenizer:
 
     @staticmethod
     def _get_num(num_str: str) -> float:
+        """Convert a number string into a float, raising ValueError if invalid."""
         try:
             return float(num_str)
         except ValueError:
             raise ValueError("invalid number")
 
     def _scan_raw(self, it_equation, in_params: bool = False) -> list:
+        """Group characters into floats, operators, and lists (which are sub equations)."""
         raw_tokens: list[Any] = []
         num_str = ""
         for token in it_equation:
@@ -59,6 +63,7 @@ class Tokenizer:
         return raw_tokens
 
     def _classify_minuses(self, raw_tokens: list) -> list:
+        """Replace each '-' with 'u-', 's-', or binary '-' based on their place."""
         is_start = True
         tokens: list[Any] = []
         for token in raw_tokens:
@@ -86,6 +91,7 @@ class Tokenizer:
         return tokens
 
     def _validate(self, tokens: list) -> None:
+        """Validate token sequence and syntax rules, raising ValueError on failure."""
         prev = None
         expect_operand = True
 
@@ -130,6 +136,7 @@ class Tokenizer:
             raise ValueError("Expected an operand at the end, got nothing instead")
 
     def get_tokens(self) -> list:
+        """Scan, classify minuses, and validate the expression."""
         it_equation = iter(self.equation)
         tokens = self._scan_raw(it_equation)
         tokens = self._classify_minuses(tokens)
