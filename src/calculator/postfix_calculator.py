@@ -8,7 +8,7 @@ class PostfixCalculator:
 
     def _convert_to_postfix(self, tokens: list) -> list:
         stack: list[Operator] = []
-        postfix_tokens = []
+        postfix_tokens: list[float | Operator] = []
         for token in tokens:
             if isinstance(token, float):
                 postfix_tokens.append(token)

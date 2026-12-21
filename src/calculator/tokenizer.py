@@ -1,5 +1,5 @@
 from .operators import OPERATORS, BinaryOperator, UnaryOperator
-
+from typing import Any
 
 class Tokenizer:
     def __init__(self, equation: str, operators: dict = OPERATORS):
@@ -15,7 +15,7 @@ class Tokenizer:
             raise ValueError("invalid number")
 
     def _scan_raw(self, it_equation, in_params: bool = False) -> list:
-        raw_tokens = []
+        raw_tokens: list[Any] = []
         num_str = ""
         for token in it_equation:
             if token == " " or token == "\t":
@@ -58,7 +58,7 @@ class Tokenizer:
 
     def _classify_minuses(self, raw_tokens: list) -> list:
         is_start = True
-        tokens = []
+        tokens: list[Any] = []
         for token in raw_tokens:
             if isinstance(token, list):
                 is_start = False
