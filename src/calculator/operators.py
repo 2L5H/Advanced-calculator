@@ -30,7 +30,7 @@ class UnaryOperator(Operator):
 
 class Add(BinaryOperator):
     def __init__(self):
-        super().__init__('+', 1)
+        super().__init__("+", 1)
 
     @staticmethod
     def calculate(a, b):
@@ -39,7 +39,7 @@ class Add(BinaryOperator):
 
 class Substract(BinaryOperator):
     def __init__(self):
-        super().__init__('-', 1)
+        super().__init__("-", 1)
 
     @staticmethod
     def calculate(a, b):
@@ -48,7 +48,7 @@ class Substract(BinaryOperator):
 
 class Multiply(BinaryOperator):
     def __init__(self):
-        super().__init__('*', 2)
+        super().__init__("*", 2)
 
     @staticmethod
     def calculate(a, b):
@@ -57,7 +57,7 @@ class Multiply(BinaryOperator):
 
 class Divide(BinaryOperator):
     def __init__(self):
-        super().__init__('/', 2)
+        super().__init__("/", 2)
 
     @staticmethod
     def calculate(a, b):
@@ -68,7 +68,7 @@ class Divide(BinaryOperator):
 
 class Power(BinaryOperator):
     def __init__(self):
-        super().__init__('^', 3)
+        super().__init__("^", 3)
 
     @staticmethod
     def calculate(a, b):
@@ -76,13 +76,13 @@ class Power(BinaryOperator):
             raise ZeroDivisionError("Cant raise zero to a negative power")
         result = pow(a, b)
         if isinstance(result, complex):
-            raise ValueError("Result is not a real number")
+            raise ValueError("Result is not a real number")  # noqa: TRY004
         return result
 
 
 class Modulu(BinaryOperator):
     def __init__(self):
-        super().__init__('%', 4)
+        super().__init__("%", 4)
 
     @staticmethod
     def calculate(a, b):
@@ -93,7 +93,7 @@ class Modulu(BinaryOperator):
 
 class Max(BinaryOperator):
     def __init__(self):
-        super().__init__('$', 5)
+        super().__init__("$", 5)
 
     @staticmethod
     def calculate(a, b):
@@ -102,7 +102,7 @@ class Max(BinaryOperator):
 
 class Min(BinaryOperator):
     def __init__(self):
-        super().__init__('&', 5)
+        super().__init__("&", 5)
 
     @staticmethod
     def calculate(a, b):
@@ -111,7 +111,7 @@ class Min(BinaryOperator):
 
 class Avarage(BinaryOperator):
     def __init__(self):
-        super().__init__('@', 5)
+        super().__init__("@", 5)
 
     @staticmethod
     def calculate(a, b):
@@ -120,7 +120,7 @@ class Avarage(BinaryOperator):
 
 class Negate(UnaryOperator):
     def __init__(self):
-        super().__init__('~', 6, "left")
+        super().__init__("~", 6, "left")
 
     @staticmethod
     def calculate(a):
@@ -129,7 +129,7 @@ class Negate(UnaryOperator):
 
 class Factorial(UnaryOperator):
     def __init__(self):
-        super().__init__('!', 6, "right")
+        super().__init__("!", 6, "right")
 
     @staticmethod
     def calculate(a):
@@ -146,7 +146,7 @@ class Factorial(UnaryOperator):
 
 class SignMinus(UnaryOperator):
     def __init__(self):
-        super().__init__('-', 7, "left")
+        super().__init__("-", 7, "left")
 
     @staticmethod
     def calculate(a):
@@ -155,7 +155,7 @@ class SignMinus(UnaryOperator):
 
 class UnaryMinus(UnaryOperator):
     def __init__(self):
-        super().__init__('-', 2.5, "left")
+        super().__init__("-", 2.5, "left")
 
     @staticmethod
     def calculate(a):
@@ -163,17 +163,17 @@ class UnaryMinus(UnaryOperator):
 
 
 OPERATORS = {
-    '+': Add(),
-    '-': Substract(),
-    '*': Multiply(),
-    '/': Divide(),
-    '^': Power(),
-    '%': Modulu(),
-    '$': Max(),
-    '&': Min(),
-    '@': Avarage(),
-    '~': Negate(),
-    '!': Factorial(),
-    's-': SignMinus(),
-    'u-': UnaryMinus()
+    "+": Add(),
+    "-": Substract(),
+    "*": Multiply(),
+    "/": Divide(),
+    "^": Power(),
+    "%": Modulu(),
+    "$": Max(),
+    "&": Min(),
+    "@": Avarage(),
+    "~": Negate(),
+    "!": Factorial(),
+    "s-": SignMinus(),
+    "u-": UnaryMinus(),
 }
