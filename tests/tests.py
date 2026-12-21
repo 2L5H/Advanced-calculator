@@ -1,6 +1,8 @@
 import pytest
+
 from calculator.postfix_calculator import PostfixCalculator
 from calculator.tokenizer import Tokenizer
+
 
 # test bad syntax on equations checks
 @pytest.mark.parametrize("bad_expr", ["4+~~7", "3--~9", "2~+3", "5~"])

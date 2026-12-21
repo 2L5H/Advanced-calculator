@@ -76,7 +76,7 @@ class Power(BinaryOperator):
             raise ZeroDivisionError("Cant raise zero to a negative power")
         result = pow(a, b)
         if isinstance(result, complex):
-            raise ValueError("Result is not a real number")
+            raise ValueError("Result is not a real number") # noqa: TRY004
         return result
 
 

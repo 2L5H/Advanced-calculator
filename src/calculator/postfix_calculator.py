@@ -1,4 +1,4 @@
-from .operators import Operator, OPERATORS, UnaryOperator, Power
+from .operators import OPERATORS, Operator, Power, UnaryOperator
 
 
 class PostfixCalculator:
@@ -14,8 +14,7 @@ class PostfixCalculator:
                 postfix_tokens.append(token)
             elif isinstance(token, list):
                 eq_in_params = self._convert_to_postfix(token)
-                for params_token in eq_in_params:
-                    postfix_tokens.append(params_token)
+                postfix_tokens.extend(eq_in_params)
             else:
                 op = self.operators[token]
                 if isinstance(op, UnaryOperator) and op.side == "left":
