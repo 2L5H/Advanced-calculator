@@ -101,6 +101,12 @@ def test_unwhole_factorial(bad_expr):
         PostfixCalculator(tokens).calculate_result()
 
 
+def test_negative_sum_digits():
+    with pytest.raises(ValueError):
+        tokens = Tokenizer("(-123)#").get_tokens()
+        PostfixCalculator(tokens).calculate_result()
+
+
 # test operators working / basic equations
 def eval_expr(expr: str) -> float:
     tokens = Tokenizer(expr).get_tokens()
@@ -124,6 +130,9 @@ def eval_expr(expr: str) -> float:
         ("-7!", -5040.0),
         ("2+-3", -1.0),
         ("2^3^2", 512.0),
+        ("123#", 6.0),
+        ("99##", 9.0),
+        ("2.3#", 5.0),
     ],
 )
 def test_operators(expr, expected):

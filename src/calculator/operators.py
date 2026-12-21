@@ -162,6 +162,24 @@ class UnaryMinus(UnaryOperator):
         return -1 * a
 
 
+class DigitsSum(UnaryOperator):
+    def __init__(self):
+        super().__init__("#", 6, "right")
+
+    @staticmethod
+    def calculate(a):
+        if a < 0:
+            raise ValueError("Digits sum cant be used on negative numbers")
+        total = 0
+        number = str(a)
+        for char in number:
+            if char == "e" or char == "E":
+                break
+            if char != ".":
+                total += int(char)
+        return total
+
+
 OPERATORS = {
     "+": Add(),
     "-": Substract(),
@@ -176,4 +194,5 @@ OPERATORS = {
     "!": Factorial(),
     "s-": SignMinus(),
     "u-": UnaryMinus(),
+    "#": DigitsSum(),
 }
