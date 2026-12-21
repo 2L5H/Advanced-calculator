@@ -1,5 +1,7 @@
-from .operators import OPERATORS, BinaryOperator, UnaryOperator
 from typing import Any
+
+from .operators import OPERATORS, BinaryOperator, UnaryOperator
+
 
 class Tokenizer:
     def __init__(self, equation: str, operators: dict = OPERATORS):
