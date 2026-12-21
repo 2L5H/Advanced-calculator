@@ -3,6 +3,7 @@ from .tokenizer import Tokenizer
 
 
 def evaluate(equation: str) -> float:
+    """Tokenize and evaluate a math expression string."""
     tokenizer = Tokenizer(equation)
     tokens = tokenizer.get_tokens()
     calculator = PostfixCalculator(tokens)
@@ -10,6 +11,7 @@ def evaluate(equation: str) -> float:
 
 
 def main() -> None:
+    """Run the interactive CLI loop with error handling."""
     while True:
         try:
             equation = input("Enter an equation (or 'exit' to quit):\n")
